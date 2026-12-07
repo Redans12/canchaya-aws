@@ -1,0 +1,8 @@
+{
+  "name": "canchaya-tarifa",
+  "version": "1.0.0",
+  "description": "Calculadora de tarifa de cancha - app PaaS en Elastic Beanstalk",
+  "main": "app.js",
+  "scripts": { "start": "node app.js" },
+  "engines": { "node": ">=20" }
+}

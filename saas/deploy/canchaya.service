@@ -1,0 +1,24 @@
+[Unit]
+Description=CanchaYa API (SaaS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Usuario de ejecucion SIN privilegios administrativos
+User=canchaya
+Group=canchaya
+WorkingDirectory=/opt/canchaya/app
+EnvironmentFile=/etc/canchaya.env
+ExecStart=/usr/bin/node src/server.js
+Restart=on-failure
+# Endurecimiento del servicio
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# Logs a journald:  journalctl -u canchaya
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
