@@ -21,7 +21,7 @@ async function registrarEvento({ orgId, canchaId, tipo, usuarioId, detalle }) {
       pk: pk(orgId, canchaId),
       sk: `${fecha}#${crypto.randomUUID()}`,
       tipo, usuarioId, fecha,
-      detalle: detalle || {},
+      detalle: JSON.parse(JSON.stringify(detalle || {})), // fechas a texto: DynamoDB no acepta objetos Date
     },
   }));
 }
