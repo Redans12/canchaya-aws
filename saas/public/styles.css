@@ -1,18 +1,76 @@
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f2f5f3; color: #1d2a22; }
-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #14532d; color: #fff; }
-header h1 { margin: 0; font-size: 1.4rem; }
-main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
-.card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 1px 4px #0001; }
-h2 { margin-top: 0; font-size: 1.15rem; }
-h3 { font-size: 1rem; width: 100%; margin: 8px 0 4px; }
-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-input, select { padding: 8px; border: 1px solid #c8d3cc; border-radius: 6px; }
-button { padding: 8px 14px; border: 0; border-radius: 6px; background: #16a34a; color: #fff; cursor: pointer; }
-button.sec { background: #e5ece8; color: #14532d; padding: 4px 10px; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #10231a; background: #f1f5f2; min-height: 100vh; }
+
+/* Encabezado */
+header { display: flex; justify-content: space-between; align-items: center; padding: 14px 28px;
+  background: #0b3d24; color: #fff; position: sticky; top: 0; z-index: 5; box-shadow: 0 2px 12px #0003; }
+.marca { font-size: 1.3rem; font-weight: 800; letter-spacing: .3px; }
+.marca span { color: #86efac; }
+#sesion { display: flex; align-items: center; gap: 12px; font-size: .92rem; }
+#sesion[hidden] { display: none; }
+#quien { background: #ffffff1a; padding: 6px 12px; border-radius: 999px; }
+
+/* Pantalla de inicio de sesion */
+body:has(#login:not([hidden])) { background: radial-gradient(circle at 15% 20%, #22c55e40, transparent 45%), linear-gradient(150deg, #064e3b, #14532d 55%, #052e16); }
+body:has(#login:not([hidden])) header { background: transparent; box-shadow: none; }
+#login { min-height: calc(100vh - 140px); display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; max-width: 1050px; margin: 0 auto; padding: 24px; }
+#login[hidden] { display: none; }
+.login-info { color: #fff; }
+.login-info h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 14px; }
+.login-info p { font-size: 1.05rem; opacity: .85; margin: 0 0 20px; }
+.login-info ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.login-info li { padding-left: 30px; position: relative; opacity: .95; }
+.login-info li::before { content: "✓"; position: absolute; left: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: #22c55e; color: #052e16; font-weight: 800; font-size: .75rem; display: grid; place-items: center; top: 1px; }
+.login-card { padding: 32px !important; border-radius: 20px !important; box-shadow: 0 25px 60px #0006 !important; }
+.login-card h2 { font-size: 1.4rem; }
+#form-login { display: grid; gap: 14px; }
+#form-login button { padding: 13px; font-size: 1rem; }
+
+/* Contenido */
+main { max-width: 1060px; margin: 0 auto; padding: 24px 20px 60px; }
+.titulo-org { margin: 6px 0 18px; }
+.titulo-org small { text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: #5b7466; font-weight: 700; }
+.titulo-org h1 { margin: 2px 0 0; font-size: 1.8rem; color: #0b3d24; }
+.card { background: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 20px; box-shadow: 0 4px 18px #0b3d2414; border: 1px solid #e3ece6; }
+h2 { margin: 0 0 14px; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+h3 { font-size: .85rem; width: 100%; margin: 4px 0 0; color: #5b7466; text-transform: uppercase; letter-spacing: .06em; }
+.chip { font-size: .7rem; font-weight: 700; background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 999px; }
+
+/* Formularios */
+form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: flex-end; }
+form.escritura { padding-top: 16px; border-top: 1px dashed #d5e3da; }
+label { display: grid; gap: 6px; font-size: .82rem; font-weight: 600; color: #3f5a4a; }
+label.mini { font-size: .72rem; }
+input, select { font: inherit; font-size: .95rem; padding: 10px 12px; border: 1.5px solid #d3e2d9; border-radius: 10px; background: #fff; outline: none; transition: .15s; }
+input:focus, select:focus { border-color: #16a34a; box-shadow: 0 0 0 4px #16a34a22; }
+button { font: inherit; padding: 10px 18px; border: 0; border-radius: 10px; font-weight: 700; color: #fff; cursor: pointer;
+  background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 6px 14px #16a34a40; transition: .15s; }
+button:hover { filter: brightness(1.07); transform: translateY(-1px); }
+button.sec { background: #eef5f0; color: #14532d; box-shadow: none; padding: 6px 12px; font-size: .82rem; }
+header button.sec { background: #ffffff1f; color: #fff; }
+
+/* Tablas */
+.tabla { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: .9rem; }
-th, td { text-align: left; padding: 6px; border-bottom: 1px solid #e5ece8; }
-.nota { font-size: .8rem; color: #5b6b61; }
-#msg { position: fixed; bottom: 20px; right: 20px; padding: 10px 16px; border-radius: 8px; }
+th { text-align: left; padding: 10px 8px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #5b7466; border-bottom: 2px solid #e3ece6; }
+td { padding: 10px 8px; border-bottom: 1px solid #eef3f0; }
+tbody tr:hover { background: #f7fbf8; }
+td button.sec { margin-right: 4px; }
+
+/* Historial */
+#historial { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+#historial li { padding: 10px 14px; background: #f7fbf8; border-left: 4px solid #22c55e; border-radius: 8px; font-size: .9rem; }
+
+.nota { font-size: .8rem; color: #6b7f73; margin: 16px 0 0; }
+
+/* Mensajes */
+#msg { position: fixed; bottom: 24px; right: 24px; padding: 12px 18px; border-radius: 12px; font-weight: 600; box-shadow: 0 10px 25px #0002; }
 #msg:empty { display: none; }
-#msg.ok { background: #dcfce7; } #msg.error { background: #fee2e2; color: #991b1b; }
+#msg.ok { background: #dcfce7; color: #14532d; }
+#msg.error { background: #fee2e2; color: #991b1b; }
+
+@media (max-width: 800px) {
+  #login { grid-template-columns: 1fr; gap: 24px; }
+  .login-info h1 { font-size: 1.7rem; }
+}

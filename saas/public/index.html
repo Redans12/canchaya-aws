@@ -8,7 +8,7 @@
 </head>
 <body>
   <header>
-    <h1>⚽ CanchaYa</h1>
+    <div class="marca">⚽ <span>CanchaYa</span></div>
     <div id="sesion" hidden>
       <span id="quien"></span>
       <button id="salir" class="sec">Salir</button>
@@ -16,55 +16,71 @@
   </header>
 
   <main>
-    <section id="login" class="card">
-      <h2>Iniciar sesión</h2>
-      <form id="form-login">
-        <input name="email" type="email" placeholder="correo" required>
-        <input name="password" type="password" placeholder="contraseña" required>
-        <button>Entrar</button>
-      </form>
-      <p class="nota">Usuarios de prueba: admin / capturista / lector @norte.test o @sur.test</p>
+    <section id="login">
+      <div class="login-info">
+        <h1>Reserva y administra tus canchas en un solo lugar</h1>
+        <p>Cada complejo deportivo ve únicamente sus canchas, sus reservas y su historial.</p>
+        <ul>
+          <li>Reservas sin choques de horario</li>
+          <li>Historial de cada cancha</li>
+          <li>Roles: administrador, capturista y lector</li>
+        </ul>
+      </div>
+      <div class="card login-card">
+        <h2>Iniciar sesión</h2>
+        <form id="form-login">
+          <label>Correo<input name="email" type="email" placeholder="usuario@norte.test" required></label>
+          <label>Contraseña<input name="password" type="password" placeholder="••••••••" required></label>
+          <button>Entrar</button>
+        </form>
+        <p class="nota">Usuarios de prueba: admin, capturista o lector @norte.test / @sur.test</p>
+      </div>
     </section>
 
     <section id="app" hidden>
+      <div class="titulo-org">
+        <small>Organización</small>
+        <h1 id="org"></h1>
+      </div>
+
       <div class="card">
-        <h2>Canchas de <span id="org"></span></h2>
-        <table><thead><tr><th>ID</th><th>Nombre</th><th>Deporte</th><th>Tarifa/h</th><th>Estado</th><th></th></tr></thead>
-          <tbody id="canchas"></tbody></table>
+        <h2>🏟️ Canchas</h2>
+        <div class="tabla"><table><thead><tr><th>ID</th><th>Nombre</th><th>Deporte</th><th>Tarifa/h</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="canchas"></tbody></table></div>
         <form id="form-cancha" class="escritura">
           <h3>Nueva cancha</h3>
-          <input name="nombre" placeholder="nombre" required>
+          <input name="nombre" placeholder="Nombre de la cancha" required>
           <select name="deporte">
             <option>futbol</option><option>basquetbol</option><option>voleibol</option><option>tenis</option><option>padel</option>
           </select>
-          <input name="tarifa_hora" type="number" min="1" placeholder="tarifa por hora" required>
+          <input name="tarifa_hora" type="number" min="1" placeholder="Tarifa por hora" required>
           <button>Agregar</button>
         </form>
       </div>
 
       <div class="card">
-        <h2>Reservas</h2>
-        <table><thead><tr><th>ID</th><th>Cancha</th><th>Cliente</th><th>Inicio</th><th>Fin</th><th>Estado</th><th></th></tr></thead>
-          <tbody id="reservas"></tbody></table>
+        <h2>📅 Reservas</h2>
+        <div class="tabla"><table><thead><tr><th>ID</th><th>Cancha</th><th>Cliente</th><th>Inicio</th><th>Fin</th><th>Estado</th><th></th></tr></thead>
+          <tbody id="reservas"></tbody></table></div>
         <form id="form-reserva" class="escritura">
           <h3>Nueva reserva</h3>
           <select name="cancha_id" id="sel-cancha"></select>
-          <input name="cliente" placeholder="cliente" required>
-          <input name="inicio" type="datetime-local" required>
-          <input name="fin" type="datetime-local" required>
+          <input name="cliente" placeholder="Nombre del cliente" required>
+          <label class="mini">Inicio<input name="inicio" type="datetime-local" required></label>
+          <label class="mini">Fin<input name="fin" type="datetime-local" required></label>
           <button>Reservar</button>
         </form>
       </div>
 
       <div class="card" id="panel-historial" hidden>
-        <h2>Historial (DynamoDB) — cancha <span id="hist-id"></span></h2>
+        <h2>🕓 Historial de la cancha <span id="hist-id"></span> <span class="chip">DynamoDB</span></h2>
         <ul id="historial"></ul>
       </div>
 
       <div class="card" id="panel-miembros" hidden>
-        <h2>Miembros de la organización</h2>
-        <table><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th></tr></thead>
-          <tbody id="miembros"></tbody></table>
+        <h2>👥 Miembros de la organización</h2>
+        <div class="tabla"><table><thead><tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Rol</th></tr></thead>
+          <tbody id="miembros"></tbody></table></div>
       </div>
     </section>
     <div id="msg"></div>
